@@ -26,7 +26,7 @@ button.on{background:#1d66d6;border-color:#1d66d6;color:#fff}
 #home button.help{background:#fff;border:2px solid #148235;color:#148235;min-height:56px;font-size:17px}
 #load{text-align:center;color:#6b6f6c;font-size:14px;min-height:20px}
 #top{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center;z-index:10;pointer-events:none}
-#top>*{pointer-events:auto}
+#top>*{pointer-events:auto}#bHome{white-space:nowrap;flex:none}
 #where{background:rgba(255,255,255,.94);border:1px solid #c5ccd6;border-radius:12px;padding:10px 14px;font-weight:bold;min-height:48px}
 #bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;background:rgba(255,255,255,.96);border:1px solid #c5ccd6;border-radius:18px;padding:6px;z-index:12;width:min(560px,calc(100% - 16px))}
 #bar button{flex:1;border:0;padding:4px 2px;font-size:15px}
@@ -49,8 +49,14 @@ input[type=text]{border:1px solid #c5ccd6;border-radius:12px;padding:10px;min-he
 #keyHint{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));display:none;z-index:9;background:rgba(27,35,48,.72);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7;pointer-events:none}
 #lnRow{flex-wrap:nowrap;gap:6px}#lnRow button{white-space:nowrap;padding:6px 8px;font-size:15px}
 #secRow{display:none;gap:4px}#secRow button{min-width:48px;padding:6px}
-#secWidth{display:none}
+#secWidth{display:none}.wrow{margin:5px 0;gap:6px}.wrow button{min-height:40px;padding:4px 10px;font-size:15px}.wv{min-width:3.8em;font-size:14px}
+.sh{position:fixed;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#f57c00;border:3px solid #fff;color:#fff;font-size:14px;font-weight:bold;display:none;align-items:center;justify-content:center;box-shadow:0 1px 6px #000a;z-index:8;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .tag{position:fixed;transform:translate(-50%,-50%);background:rgba(27,35,48,.85);color:#fff;border-radius:8px;padding:3px 9px;font-size:13px;pointer-events:none;white-space:nowrap;z-index:5}
+#peg{position:fixed;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));width:58px;height:58px;min-height:0;padding:0;border-radius:50%;border:2px solid #f57c00;display:flex;align-items:center;justify-content:center;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 2px 10px #0006;cursor:grab}
+#peg svg,#pegGhost svg{fill:#f57c00;pointer-events:none}
+#pegGhost{position:fixed;display:none;transform:translate(-50%,-100%);pointer-events:none;z-index:20;filter:drop-shadow(0 2px 3px #000a);opacity:.7}#pegGhost.ok{opacity:1}
+#pegGhost::after{content:'';position:absolute;left:50%;bottom:-7px;width:22px;height:10px;margin-left:-13px;border:2px solid #fff;border-radius:50%;background:#1e88e5}
+#pegTip{position:fixed;display:none;transform:translate(-50%,-100%);pointer-events:none;z-index:20;background:rgba(27,35,48,.92);color:#fff;border-radius:10px;padding:6px 10px;font-size:14px;white-space:nowrap}
 #pivMark{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #16a34a;background:radial-gradient(circle,#16a34a 0 3px,#fff9 4px);box-shadow:0 0 5px #000b;pointer-events:none;display:none;z-index:6}
 #pivChip{position:fixed;left:8px;top:calc(64px + env(safe-area-inset-top));display:none;z-index:10;max-width:calc(100% - 16px);min-height:40px;padding:4px 12px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.94);border:2px solid #16a34a}
 #hidBar{position:fixed;right:8px;top:calc(112px + env(safe-area-inset-top));display:none;align-items:center;gap:6px;z-index:10;background:rgba(255,255,255,.94);border:1px solid #c5ccd6;border-radius:12px;padding:4px 4px 4px 12px;font-size:14px}
@@ -80,7 +86,8 @@ input[type=text]{border:1px solid #c5ccd6;border-radius:12px;padding:10px;min-he
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top));z-index:60;display:none;background:rgba(27,35,48,.92);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;max-width:calc(100% - 24px);text-align:center;pointer-events:none}
 table{border-collapse:collapse;width:100%}td{padding:5px 4px;border-bottom:1px solid #e3e7ed;vertical-align:top}td:first-child{color:#5b6779;white-space:nowrap;width:6em}
 .note{font-size:13px;color:#5b6779;line-height:1.6}
-.pg{font-size:13px;color:#5b6779;margin:10px 0 2px;font-weight:bold}
+button.pg{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 0;text-align:left;font-size:17px;font-weight:bold}button.pg span{flex:1}button.pg small{font-size:13px;font-weight:normal;color:#5b6779}button.pg i{font-style:normal;width:1em;text-align:center;color:#5b6779}
+button.pg.open{background:#eaf1fc;border-color:#1d66d6}.pgBody{display:none;padding:0 4px 0 12px}
 .pr{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #e3e7ed}.pr>div{flex:1;min-width:0}.pr small{display:block;color:#5b6779;font-size:12px}.pr button{min-width:48px;min-height:44px;padding:4px 10px}
 </style>
 </head>
@@ -120,10 +127,11 @@ table{border-collapse:collapse;width:100%}td{padding:5px 4px;border-bottom:1px s
 <div class="row" id="lnRow"><button class="ln on" data-l="W">西行線</button><button class="ln" data-l="E">東行線</button><span class="grow"></span>
 <span id="secRow"><button id="sP" title="往回 3 m">◀3m</button><button id="sW">寬度</button><button id="sN" title="往前 3 m">3m▶</button></span></div>
 <div id="secWidth">
-<div class="row"><button class="wm on" data-w="one">單線</button><button class="wm" data-w="both">東西行線一起</button></div>
-<div class="row"><span>左</span><div class="grow"><input type="range" id="wL" min="3" max="80" step="1"></div><span id="wLv" style="min-width:3.5em"></span></div>
-<div class="row"><span>右</span><div class="grow"><input type="range" id="wR" min="3" max="80" step="1"></div><span id="wRv" style="min-width:3.5em"></span></div></div>
-<div class="row"><div class="grow"><input type="text" id="stIn" inputmode="decimal" placeholder="例:1K+500 或 1500"></div><button id="stGo" class="on">前往</button></div>
+<div class="row wrow"><button class="wx on" data-x="lr">左右</button><button class="wx" data-x="ew">東西</button><button class="wx" data-x="ud">上下</button><span class="grow"></span><button id="wFront">正面看</button><button id="wReset">重設</button></div>
+<div class="row wrow" id="wPre"><button class="wm on" data-w="one">單線</button><button class="wm" data-w="both">東西行線一起</button></div>
+<div class="row wrow"><span id="wAn">左</span><div class="grow"><input type="range" id="wA"></div><span id="wAv" class="wv"></span></div>
+<div class="row wrow"><span id="wBn">右</span><div class="grow"><input type="range" id="wB"></div><span id="wBv" class="wv"></span></div></div>
+<div class="row" id="stRow"><div class="grow"><input type="text" id="stIn" inputmode="decimal" placeholder="例:1K+500 或 1500"></div><button id="stGo" class="on">前往</button></div>
 <input type="range" id="stR" step="0.5"><div class="note" id="stInfo"></div></div>
 
 <div class="sheet" id="pPoi"><button class="x">關閉</button><h3>重點位置</h3><div id="poiList"></div>
@@ -134,13 +142,15 @@ table{border-collapse:collapse;width:100%}td{padding:5px 4px;border-bottom:1px s
 <div class="sheet" id="pHelp"><button class="x">關閉</button><h3>操作說明</h3>
 <table>
 <tr><td>整體</td><td>一指拖曳旋轉;兩指開合朝手指位置縮放、一起拖曳平移。電腦:左鍵旋轉、右鍵或中鍵平移、滾輪朝游標縮放。</td></tr>
+<tr><td>拖小人</td><td>整體畫面右下角的小人,按住拖到模型上放開就進第一人稱;拖到藍線上(隧道、橫坑)會進到洞內。</td></tr>
 <tr><td>旋轉中心</td><td>點一下元件,就繞著點到的位置轉(綠點);點空白處或按上方「旋轉中心 ✕」取消。沒有點選時,繞畫面中央看到的位置轉。</td></tr>
 <tr><td>走路(手機)</td><td>左手拇指在左下方推搖桿移動,推越遠走越快;右手拖畫面轉頭看;「回頭」轉 180 度,「快走」加速,「跳」跳過路緣石。</td></tr>
 <tr><td>走路(電腦)</td><td>W 前、S 後、A 左、D 右(方向鍵也可以);按住 Shift 快走;空白鍵跳;滑鼠按住拖曳看四周,或用 Q、E 轉向。</td></tr>
 <tr><td>改顏色</td><td>按「圖層」,點該圖層的色塊挑顏色;「顏色全部還原」回預設。只改這支手機或電腦看到的。</td></tr>
 <tr><td>隱藏元件</td><td>點元件後按「隱藏這個元件」(電腦也可按 H)。被襯砌或門擋住時,把它隱藏就能走過去。右上角可「復原」或「全部顯示」。</td></tr>
 <tr><td>換里程</td><td>走路或剖面時,點左上角里程(或再按一次下方按鈕)輸入。</td></tr>
-<tr><td>剖面</td><td>在面板選線別、輸入里程;「◀3m」「3m▶」往回或往前。「寬度」可選單線或東西行線一起,也能自己拉左右寬度。面板打開時下方工具列收起,按「關閉」回來。</td></tr>
+<tr><td>剖面</td><td>在面板選線別、輸入里程;「◀3m」「3m▶」往回或往前。面板打開時下方工具列收起,按「關閉」回來。</td></tr>
+<tr><td>剖面框</td><td>按「寬度」出現橘色框:拖框上的圓點(左右、東西、上下),或選「左右/東西/上下」拉滑桿。左右可選單線或東西行線一起。「正面看」回到正面,「重設」回預設。</td></tr>
 <tr><td>點構件</td><td>點一下模型,看名稱、里程、體積。</td></tr>
 <tr><td>出圖</td><td>調好視角後按「出圖」→「預覽與標註」。要有比例請選「正投影」;剖面模式可出線圖。</td></tr>
 <tr><td>標註</td><td>下方第一顆選工具。「快速」:點圖上的元件,自動帶出資料(「標註項目」選要帶哪些)。「標註」:按住要指的地方,拖到放字的位置放開再打字。另有文字、箭頭、框。按住標註可拖動;點一下換框色、線粗或刪除(框:拖角改大小、拖上方圓點旋轉);點兩下改文字、字色、框色、字級、線粗。「樣式」設定新標註的樣子。兩指縮放畫面。</td></tr>
@@ -153,6 +163,9 @@ table{border-collapse:collapse;width:100%}td{padding:5px 4px;border-bottom:1px s
 <div id="joyZone"><div id="joyBase"><div id="joyKnob"></div></div></div>
 <div id="keyHint">W A S D 移動・Shift 快走・空白鍵跳<br>滑鼠拖曳看四周・Q E 轉向・H 隱藏</div>
 <div id="tags"></div><div id="pivMark"></div><button id="pivChip"></button>
+<button id="peg" title="把小人拖到模型上,進入第一人稱" aria-label="拖小人進入第一人稱"><svg viewBox="0 0 24 36" width="26" height="39"><circle cx="12" cy="6" r="5.5"/><path d="M7 13h10c2.2 0 3.5 1.4 3.5 3.4V24H17v11h-4v-9h-2v9H7V24H3.5v-7.6C3.5 14.4 4.8 13 7 13z"/></svg></button>
+<div id="pegGhost"><svg viewBox="0 0 24 36" width="34" height="51"><circle cx="12" cy="6" r="5.5"/><path d="M7 13h10c2.2 0 3.5 1.4 3.5 3.4V24H17v11h-4v-9h-2v9H7V24H3.5v-7.6C3.5 14.4 4.8 13 7 13z"/></svg></div><div id="pegTip"></div>
+<div class="sh" data-k="L">左</div><div class="sh" data-k="R">右</div><div class="sh" data-k="B">西</div><div class="sh" data-k="F">東</div><div class="sh" data-k="U">上</div><div class="sh" data-k="D">下</div>
 <div id="pv" class="full">
 <div class="edbar"><button id="pvClose">返回</button><span class="grow" id="edTitle"></span><button id="edAdd">加入圖冊</button><button class="on" id="pvSave">下載 PDF</button></div>
 <div id="edWrap"><canvas id="edCanvas"></canvas><div id="edHint"></div><button id="edGuide">教學</button></div>
@@ -1320,22 +1333,56 @@ function tangent(l,c){const [s0,s1]=rng(l),a=at(l,Math.max(s0,c-6)),b=at(l,Math.
 function parseSt(s){s=String(s).trim().toUpperCase().replace(/\s/g,'');let m=s.match(/^(\d+)K\+?(\d+(\.\d+)?)$/);if(m)return +m[1]*1000+ +m[2];m=s.match(/^(\d+)\+(\d+(\.\d+)?)$/);if(m)return +m[1]*1000+ +m[2];return /^\d+(\.\d+)?$/.test(s)?+s:null}
 
 // ---- 剖面 ----
-// secW:左右剖切寬度(往里程增加方向看);one=單線、both=東西行線一起(依兩線間距自動算)、own=自己拉
-const secW={mode:'one',L:14,R:14},SLAB=0.8,ONE=14;
-function secFrame(){const a=at(line,st),c=V(a.x,a.y,(a.lo+a.hi)/2),t=tangent(line,st),side=new THREE.Vector3().crossVectors(t,new THREE.Vector3(0,1,0)).normalize();return {a,c,t,side}}
+// secW:剖面框(往里程增加=往東看)。L/R 左右、B/F 往西/往東、D/U 往下/往上(60=不限)
+// mode(左右寬度):one=單線、both=東西行線一起(依兩線間距自動算)、own=自己拉
+const secW={mode:'one',L:14,R:14,B:0.8,F:0.8,D:60,U:60},ONE=14,NOLIMIT=60;
+const SECAX={lr:{keys:['L','R'],name:['左','右'],min:3,max:80,step:1},ew:{keys:['B','F'],name:['西','東'],min:0.5,max:150,step:0.5},ud:{keys:['D','U'],name:['下','上'],min:1,max:NOLIMIT,step:0.5}};
+let secAxis='lr';
+function secFrame(){const a=at(line,st),c=V(a.x,a.y,(a.lo+a.hi)/2),t=tangent(line,st),side=new THREE.Vector3().crossVectors(t,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(side,t).normalize();return {a,c,t,side,up}}
 function secWidths(f){
   if(secW.mode==='one'){secW.L=secW.R=ONE}
   if(secW.mode==='both'){secW.L=secW.R=ONE;const other=line==='W'?'E':line==='E'?'W':null;
     if(other){let best=null;for(const r of P(other)){const d=(r[1]-f.a.x)**2+(r[2]-f.a.y)**2;if(!best||d<best.d)best={d,r}}
       const o=V(best.r[1],best.r[2],best.r[3]).sub(f.c).dot(f.side);if(o<0)secW.L=Math.min(80,Math.ceil(12-o));else secW.R=Math.min(80,Math.ceil(o+12))}}
-  [['L','wL'],['R','wR']].forEach(([k,id])=>{$(id).value=secW[k];$(id+'v').textContent=secW[k]+' m'});$$('.wm').forEach(b=>b.classList.toggle('on',b.dataset.w===secW.mode))}
+  const ax=SECAX[secAxis];ax.keys.forEach((k,i)=>{const r=$('w'+'AB'[i]);r.min=ax.min;r.max=ax.max;r.step=ax.step;r.value=secW[k];$('w'+'AB'[i]+'n').textContent=ax.name[i];
+    $('w'+'AB'[i]+'v').textContent=secAxis==='ud'&&secW[k]>=NOLIMIT?'不限':secW[k]+' m'});
+  $$('.wm').forEach(b=>b.classList.toggle('on',b.dataset.w===secW.mode));$$('.wx').forEach(b=>b.classList.toggle('on',b.dataset.x===secAxis));$('wPre').style.display=secAxis==='lr'?'flex':'none'}
+function widthBox(show){$('secWidth').style.display=show?'block':'none';$('stRow').style.display=$('stR').style.display=show?'none':'';$('sW').classList.toggle('on',show)}     // 調框時收起里程輸入,面板矮一點
 function clip(){
   let pl=[];
   if(mode==='sec'){const f=secFrame();secWidths(f);
     const mk=(n,d)=>new THREE.Plane().setFromNormalAndCoplanarPoint(n,f.c.clone().addScaledVector(n,-d));
-    pl=[mk(f.t.clone(),SLAB),mk(f.t.clone().negate(),SLAB),mk(f.side.clone(),secW.L),mk(f.side.clone().negate(),secW.R)]}
+    pl=[mk(f.t.clone(),secW.B),mk(f.t.clone().negate(),secW.F),mk(f.side.clone(),secW.L),mk(f.side.clone().negate(),secW.R),mk(f.up.clone(),secW.D),mk(f.up.clone().negate(),secW.U)]}
   meshes.forEach(m=>{m.material.clippingPlanes=pl;m.material.needsUpdate=true});capsStale=true;
 }
+// ---- 剖面框:橘色框線+每一面一個可拖的圓點(開著「寬度」時顯示) ----
+const secBox=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xf57c00,depthTest:false,transparent:true}));secBox.renderOrder=10;secBox.frustumCulled=false;secBox.visible=false;scene.add(secBox);
+const boxOn=()=>secOpen()&&$('secWidth').style.display==='block';
+function boxExt(f,k){const v=secW[k];return (k==='U'||k==='D')&&v>=NOLIMIT?(f.a.hi-f.a.lo)/2+2:v}        // 上下不限時,框畫在斷面外一點
+function facePoint(f,k){const e={};for(const q of 'LRBFDU')e[q]=boxExt(f,q);
+  const p=f.c.clone().addScaledVector(f.t,(e.F-e.B)/2).addScaledVector(f.side,(e.R-e.L)/2).addScaledVector(f.up,(e.U-e.D)/2);
+  const n={L:[f.side,-1],R:[f.side,1],B:[f.t,-1],F:[f.t,1],D:[f.up,-1],U:[f.up,1]}[k],mid={L:(e.R-e.L)/2,R:(e.R-e.L)/2,B:(e.F-e.B)/2,F:(e.F-e.B)/2,D:(e.U-e.D)/2,U:(e.U-e.D)/2}[k];
+  p.addScaledVector(n[0],n[1]*e[k]-mid);return {p,n:n[0].clone().multiplyScalar(n[1]),e}}
+function drawBox(){const on=boxOn();secBox.visible=on;if(!on){$$('.sh').forEach(h=>h.style.display='none');return}const f=secFrame(),{e}=facePoint(f,'L'),
+  C=i=>f.c.clone().addScaledVector(f.t,i&1?e.F:-e.B).addScaledVector(f.side,i&2?e.R:-e.L).addScaledVector(f.up,i&4?e.U:-e.D),pts=[];
+  for(let i=0;i<8;i++)for(const b of [1,2,4])if(!(i&b))pts.push(C(i),C(i|b));secBox.geometry.setFromPoints(pts)}
+function placeHandles(){const on=boxOn(),f=on&&secFrame(),head=on&&axialView();
+  $$('.sh').forEach(h=>{if(!on){h.style.display='none';return}const k=h.dataset.k,v=facePoint(f,k).p.project(cam),show=!(head&&(k==='B'||k==='F'))&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1;   // 正面看時東西兩點疊在中間又拖不動,先藏起來
+    h.style.display=show?'flex':'none';if(show){h.style.left=(v.x+1)/2*innerWidth+'px';h.style.top=(1-v.y)/2*innerHeight+'px'}})}
+function secApply(){clip();drawBox();dirty=true}             // 只改框的範圍,不動視角
+function obliqueView(){const f=secFrame(),span=Math.max(secW.F+secW.B,secW.L+secW.R,24),d=Math.max(45,span*1.25)/Math.min(1,cam.aspect*1.5);
+  const dir=f.t.clone().negate().applyAxisAngle(new THREE.Vector3(0,1,0),0.75);dir.y+=0.38;dir.normalize();
+  const c=f.c.clone().addScaledVector(f.t,(secW.F-secW.B)/2);cam.position.copy(c).addScaledVector(dir,d);ctl.target.copy(c);cam.lookAt(c);dirty=true}
+const axialView=()=>Math.abs(forward().dot(secFrame().t))>0.93;
+let drag=null;
+function handleDown(e){e.preventDefault();e.stopPropagation();const h=e.currentTarget,k=h.dataset.k,f=secFrame(),F=facePoint(f,k);cam.updateMatrixWorld();
+  const px=p=>{const v=p.clone().project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},a=px(F.p),b=px(F.p.clone().add(F.n)),s=[b[0]-a[0],b[1]-a[1]];
+  if(Math.hypot(s[0],s[1])<2.5){toast('這個方向正對著畫面,先轉一下視角再拖');return}
+  try{h.setPointerCapture(e.pointerId)}catch(_){}drag={k,id:e.pointerId,x:e.clientX,y:e.clientY,s,v:boxExt(f,k)}}
+function handleMove(e){if(!drag||e.pointerId!==drag.id)return;const k=drag.k,ax=Object.values(SECAX).find(a=>a.keys.includes(k)),
+  dm=((e.clientX-drag.x)*drag.s[0]+(e.clientY-drag.y)*drag.s[1])/(drag.s[0]**2+drag.s[1]**2);
+  secW[k]=Math.max(ax.min,Math.min(ax.max,Math.round((drag.v+dm)/ax.step)*ax.step));if(k==='L'||k==='R')secW.mode='own';
+  secAxis=Object.keys(SECAX).find(n=>SECAX[n]===ax);clear_();secApply()}
 
 // ---- 剖面切口填實:算出每個元件在切面上的輪廓再填色(開網頁時現算,不增加檔案大小) ----
 const capGroup=new THREE.Group();scene.add(capGroup);let capsStale=false,capStat={};
@@ -1362,13 +1409,14 @@ const firstIds=()=>{let n=1;return data.map(d=>{const f=n;n+=d.els.length;return
 function caps(){
   capsStale=false;while(capGroup.children.length){const m=capGroup.children.pop();m.geometry.dispose();m.material.dispose()}
   capStat={cut:0,filled:0,open:0,max:0};dirty=true;if(mode!=='sec')return;
-  const f=secFrame(),e1=f.side,e2=new THREE.Vector3().crossVectors(f.side,f.t).normalize(),t=f.t,sidePl=[2,3].map(i=>meshes.find(Boolean).material.clippingPlanes[i]);
+  const f=secFrame(),e1=f.side,e2=f.up,t=f.t,sidePl=[2,3,4,5].map(i=>meshes.find(Boolean).material.clippingPlanes[i]);
   const lines=[],fill={},ids={},first=firstIds(),p3=new THREE.Vector3();
-  for(const off of [-SLAB,SLAB]){const o=f.c.clone().addScaledVector(t,off),ox=o.x,oy=o.y,oz=o.z,lift=off<0?0.004:-0.004;
+  for(const [off,lift] of [[-secW.B,0.004],[secW.F,-0.004]]){const o=f.c.clone().addScaledVector(t,off),ox=o.x,oy=o.y,oz=o.z;     // 填實東西兩個切面
     data.forEach((d,c)=>{if(!meshes[c].visible||NOCAP.includes(c))return;const p=d.pos,I=d.idx;
       d.els.forEach((e,k)=>{if(e.hide)return;const b=e.box,mx=(b.min.x+b.max.x)/2-ox,my=(b.min.y+b.max.y)/2-oy,mz=(b.min.z+b.max.z)/2-oz,hx=(b.max.x-b.min.x)/2,hy=(b.max.y-b.min.y)/2,hz=(b.max.z-b.min.z)/2;
         if(Math.abs(mx*t.x+my*t.y+mz*t.z)>hx*Math.abs(t.x)+hy*Math.abs(t.y)+hz*Math.abs(t.z))return;
         const u=mx*e1.x+my*e1.y+mz*e1.z,eu=hx*Math.abs(e1.x)+hy*Math.abs(e1.y)+hz*Math.abs(e1.z);if(u+eu<-secW.L||u-eu>secW.R)return;
+        const w=mx*e2.x+my*e2.y+mz*e2.z,ew=hx*Math.abs(e2.x)+hy*Math.abs(e2.y)+hz*Math.abs(e2.z);if(w+ew<-secW.D||w-ew>secW.U)return;
         const seg=[];
         for(let i=e.t0*3,end=(e.t0+e.nt)*3;i<end;i+=3){const v=[I[i]*3,I[i+1]*3,I[i+2]*3],s=v.map(n=>(p[n]-ox)*t.x+(p[n+1]-oy)*t.y+(p[n+2]-oz)*t.z+1e-7);
           if((s[0]>0)===(s[1]>0)&&(s[1]>0)===(s[2]>0))continue;const q=[];
@@ -1428,19 +1476,22 @@ function syncSt(){const [a,b]=rng(line);$('stR').min=a;$('stR').max=b;$('stR').v
 // 剖面面板打開時:收起下方工具列,面板貼底,畫面往上移,斷面才不會被面板蓋住
 const secOpen=()=>mode==='sec'&&$('pSt').style.display==='block';
 function secView(){const open=secOpen();$('bar').style.display=open?'none':'flex';$('pSt').style.bottom=open?'calc(8px + env(safe-area-inset-bottom))':'';
-  if(open)cam.setViewOffset(innerWidth,innerHeight,0,Math.max(0,($('pSt').offsetHeight+8-64)/2),innerWidth,innerHeight);else cam.clearViewOffset();dirty=true}
+  if(open)cam.setViewOffset(innerWidth,innerHeight,0,Math.max(0,($('pSt').offsetHeight+8-64)/2),innerWidth,innerHeight);else cam.clearViewOffset();drawBox();dirty=true}
 addEventListener('resize',secView);
 function place(){
   if(mode==='walk')teleport();                 // 指定里程時,站到路線上
   if(mode==='sec'){const {c,t,side}=secFrame();clip();
     // 單線:直式螢幕左右各留 8.5 m;加寬時整個剖切範圍放進畫面
-    const wide=secW.mode!=='one',half=wide?(secW.L+secW.R)/2:8.5,tn=Math.tan(cam.fov*Math.PI/360),free=secOpen()?Math.max(0.25,(innerHeight-$('pSt').offsetHeight-72)/innerHeight):1,
+    const wide=secW.mode!=='one'||boxOn(),half=wide?(secW.L+secW.R)/2:8.5,tn=Math.tan(cam.fov*Math.PI/360),free=secOpen()?Math.max(0.25,(innerHeight-$('pSt').offsetHeight-72)/innerHeight):1,
       d=Math.max(cam.aspect<1?0:22,(half+(wide?1:0))/(tn*cam.aspect),7.5/(tn*free));        // 面板打開時,剩下的高度也要放得下斷面
     if(wide)c.addScaledVector(side,(secW.R-secW.L)/2);
-    cam.position.copy(c).addScaledVector(t,-d);ctl.target.copy(c);cam.lookAt(c);ctl.update();
-    $('where').textContent=stName()+' 剖面'+(META.path[line].none.some(g=>st>g[0]&&st<g[1])?'・此段模型尚無噴凝土':'')}
+    cam.position.copy(c).addScaledVector(t,-(d+Math.max(0,secW.B-0.8)));ctl.target.copy(c);cam.lookAt(c);ctl.update();secLabel();drawBox()}
   syncSt();dirty=true;
 }
+function secLabel(){$('where').textContent=stName()+' 剖面'+(META.path[line].none.some(g=>st>g[0]&&st<g[1])?'・此段模型尚無噴凝土':'')}
+function secStep(d){const old=secFrame().c,tilted=!axialView(),[a,b]=rng(line);st=Math.max(a,Math.min(b,st+d));clear_();
+  if(!tilted){place();return}                      // 斜著看時,換里程保持原本的視角
+  const m=secFrame().c.sub(old);cam.position.add(m);ctl.target.add(m);secApply();secLabel();syncSt()}
 function overview(){const b=new THREE.Box3().setFromPoints([...P('W'),...P('E')].map(r=>V(r[1],r[2],r[3])));const c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
   const d=s*0.62/Math.min(1,cam.aspect*1.15);ctl.target.copy(c);cam.position.set(c.x+d*0.12,c.y+d*0.62,c.z+d*0.75);ctl.update();dirty=true}
 
@@ -1448,7 +1499,7 @@ const sheets=()=>$$('.sheet');
 function open_(id){sheets().forEach(s=>s.style.display=s.id===id?'block':'none');$$('#bar [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===id));secView()}
 function setMode(m,quiet){
   mode=m;stopWalk();if(!quiet)front(false);$$('#bar [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  $('walkpad').style.display=m==='walk'?'flex':'none';$('secRow').style.display=m==='sec'?'flex':'none';$('secWidth').style.display='none';
+  $('walkpad').style.display=m==='walk'?'flex':'none';$('secRow').style.display=m==='sec'?'flex':'none';widthBox(false);$('peg').style.display=m==='all'?'flex':'none';
   lamp.intensity=m==='walk'?0.55:0;cam.near=m==='walk'?0.15:0.5;cam.far=m==='walk'?400:m==='sec'?600:30000;scene.fog=m==='walk'?FOG:null;cam.updateProjectionMatrix();clear_();clip();ghost();ducts(m!=='sec');
   if(m==='all'){$('where').textContent='整體';if(!quiet){under(false);open_(null);overview()}else open_(null)}
   else{under(m==='walk');   // 地形沒有沿隧道挖空,走路時關掉才不會擋住洞內
@@ -1667,13 +1718,50 @@ jz.addEventListener('pointermove',e=>{if(e.pointerId!==joyId)return;
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>jz.addEventListener(n,e=>{if(e.pointerId===joyId)joyReset()}));   // 搖桿區不點選構件,免得誤觸
 jz.addEventListener('contextmenu',e=>e.preventDefault());
 function pads(){const w=mode==='walk';jz.style.display=w&&touchUI?'block':'none';$('keyHint').style.display=w&&!touchUI?'block':'none'}
+
+// ---- 拖小人進第一人稱(像 Google 街景):藍線是隧道與橫坑的走道,放在藍線上就進到洞內 ----
+const pegRoutes=new THREE.Group();pegRoutes.visible=false;scene.add(pegRoutes);let pegDrag=null;
+function pegLines(){if(pegRoutes.children.length)return;const m=new THREE.LineBasicMaterial({color:0x1e88e5,depthTest:false,transparent:true});
+  for(const l in META.path){const g=new THREE.BufferGeometry().setFromPoints(P(l).map(r=>V(r[1],r[2],r[5]+0.3))),o=new THREE.Line(g,m);o.renderOrder=20;o.frustumCulled=false;pegRoutes.add(o)}}
+function pegScreen(){cam.updateMatrixWorld();const out=[],v=new THREE.Vector3();          // 路線投影到畫面,拖的時候視角不動,算一次就好
+  for(const l in META.path)out.push({l,p:P(l).map(r=>{v.copy(V(r[1],r[2],r[5]+0.3)).project(cam);return v.z<1?[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,r[0]]:null})});return out}
+const SHELLS=[0,9,10,13];
+function pegTarget(x,y,routes){
+  let best=null;for(const r of routes||pegScreen())for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i];if(!a||!b)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t);
+    if(d<22&&(!best||d<best.d))best={d,line:r.l,st:a[2]+(b[2]-a[2])*t}}
+  const name=(l,s)=>l[0]==='X'?META.path[l].name:(l==='W'?'西行線 ':'東行線 ')+fm(s);
+  if(best)return {type:'route',line:best.line,st:best.st,label:'洞內・'+name(best.line,best.st)};
+  const h=cast(x,y);if(!h)return null;
+  if(SHELLS.includes(h.c)){let w=null;for(const l in META.path)for(const r of P(l)){const d=Math.hypot(r[1]-h.pt.x,r[2]+h.pt.z);if(!w||d<w.d)w={d,line:l,st:r[0]}}        // 點到隧道外殼:放到裡面
+    return {type:'route',line:w.line,st:w.st,label:'洞內・'+name(w.line,w.st)}}
+  return {type:'ground',pt:h.pt,c:h.c,label:META.cats[h.c].name+'上'}}
+function pegDrop(t){const f=forward(),ahead=new THREE.Vector3(f.x,0,f.z).normalize();
+  if(t.type==='route'){setLine(t.line);st=t.st;facing=ahead.dot(tangent(t.line,t.st))>=0?1:-1;setMode('walk');return}
+  setMode('walk');if(t.c===TOPO){showLayer(TOPO,true);topoAuto=false}                  // 放在地面上:地形要看得到
+  const x=t.pt.x-ahead.x*0.3,z=t.pt.z-ahead.z*0.3,g=groundAt(x,t.pt.y+0.1,z);
+  Object.assign(body,{x,z,y:g===null?t.pt.y:g,vy:0,on:g!==null});eyeY=body.y+EYE;yaw=Math.atan2(ahead.x,ahead.z);pitch=0;look();
+  const w=locate();line=w.l;st=w.s;$$('.ln').forEach(b=>b.classList.toggle('on',b.dataset.l===line));syncSt();walkLabel(w.d)}
+function pegShow(x,y,touch){const g=$('pegGhost'),tip=$('pegTip'),fy=y-(touch?46:0);g.style.display='block';g.style.left=x+'px';g.style.top=fy+'px';       // 手指按著時,小人浮在手指上方才看得到落點
+  const now=performance.now();if(now-pegDrag.t>60){pegDrag.t=now;pegDrag.target=pegTarget(x,fy,pegDrag.routes)}pegDrag.x=x;pegDrag.y=fy;
+  const t=pegDrag.target;tip.style.display='block';tip.textContent=t?t.label:'拖到模型或藍線上';tip.style.left=Math.max(80,Math.min(innerWidth-80,x))+'px';tip.style.top=Math.max(70,fy-66)+'px';g.classList.toggle('ok',!!t)}
+function pegEnd(){pegDrag=null;pegRoutes.visible=false;$('pegGhost').style.display=$('pegTip').style.display='none';dirty=true}
+$('peg').addEventListener('pointerdown',e=>{e.preventDefault();if(meshes.filter(Boolean).length<META.cats.length)return;try{$('peg').setPointerCapture(e.pointerId)}catch(_){}
+  clear_();open_(null);pegLines();pegRoutes.visible=true;dirty=true;pegDrag={id:e.pointerId,sx:e.clientX,sy:e.clientY,t:0,target:null,routes:pegScreen(),moved:false}});
+$('peg').addEventListener('pointermove',e=>{if(!pegDrag||e.pointerId!==pegDrag.id)return;if(!pegDrag.moved&&Math.hypot(e.clientX-pegDrag.sx,e.clientY-pegDrag.sy)<14)return;pegDrag.moved=true;pegShow(e.clientX,e.clientY,e.pointerType==='touch')});
+$('peg').addEventListener('pointerup',e=>{if(!pegDrag||e.pointerId!==pegDrag.id)return;const d=pegDrag,over=d.moved&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>40,t=over?pegTarget(d.x,d.y,d.routes):null;pegEnd();
+  if(t)pegDrop(t);else toast(over?'這裡放不下,拖到模型或藍線上':'按住小人,拖到模型或藍線上放開')});
+$('peg').addEventListener('pointercancel',pegEnd);$('peg').addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI){touchUI=true;pads()}},true);
 $('where').onclick=()=>{if(mode!=='all')open_($('pSt').style.display==='block'?null:'pSt')};
-$('sP').onclick=()=>{st=Math.max(rng(line)[0],st-3);clear_();place()};$('sN').onclick=()=>{st=Math.min(rng(line)[1],st+3);clear_();place()};
+$('sP').onclick=()=>secStep(-3);$('sN').onclick=()=>secStep(3);
 $$('.ln').forEach(b=>b.onclick=()=>setLine(b.dataset.l));
-$('sW').onclick=()=>{const show=$('secWidth').style.display!=='block';$('secWidth').style.display=show?'block':'none';$('sW').classList.toggle('on',show);secView();place()};
+$('sW').onclick=()=>{const show=$('secWidth').style.display!=='block',front=axialView();widthBox(show);secApply();secView();if(front)place()};
 $$('.wm').forEach(b=>b.onclick=()=>{secW.mode=b.dataset.w;clear_();place()});
-[['wL','L'],['wR','R']].forEach(([id,k])=>$(id).oninput=e=>{secW.mode='own';secW[k]=+e.target.value;clear_();place()});
+$('wReset').onclick=()=>{Object.assign(secW,{mode:'one',B:0.8,F:0.8,D:NOLIMIT,U:NOLIMIT});clear_();place()};
+$('wFront').onclick=()=>{clear_();place()};
+$$('.wx').forEach(b=>b.onclick=()=>{secAxis=b.dataset.x;secApply();if(secAxis!=='lr'&&axialView())obliqueView()});   // 調東西、上下時斜著看才看得出來
+[0,1].forEach(i=>$('w'+'AB'[i]).oninput=e=>{const k=SECAX[secAxis].keys[i];if(secAxis==='lr')secW.mode='own';secW[k]=+e.target.value;clear_();secApply()});
+$$('.sh').forEach(h=>{h.addEventListener('pointerdown',handleDown);h.addEventListener('pointermove',handleMove);['pointerup','pointercancel','lostpointercapture'].forEach(n=>h.addEventListener(n,()=>drag=null));h.addEventListener('contextmenu',e=>e.preventDefault())});
 $('stR').oninput=e=>{st=+e.target.value;place()};
 $('stGo').onclick=()=>{const v=parseSt($('stIn').value);if(v==null){$('stInfo').textContent='看不懂這個里程,請輸入像 1K+500 或 1500';return}
   const [a,b]=rng(line);st=Math.max(a,Math.min(b,v));place();if(v<a||v>b)$('stInfo').textContent='超出本線模型範圍,已停在 '+fm(st);else{$('stIn').blur();open_(null)}};
@@ -1681,9 +1769,13 @@ $('stIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('stGo').click()});
 $$('#bar [data-m]').forEach(b=>b.onclick=()=>{if(mode===b.dataset.m&&mode!=='all'){open_($('pSt').style.display==='block'?null:'pSt')}else setMode(b.dataset.m)});
 $$('#bar [data-p]').forEach(b=>b.onclick=()=>{const show=$(b.dataset.p).style.display!=='block';if(show&&b.dataset.p==='pPrint')printDefaults();open_(show?b.dataset.p:null)});
 $$('.sheet .x').forEach(b=>b.onclick=()=>open_(null));   // 關掉資訊框後,選取和旋轉中心還留著
-{let g='';META.poi.forEach((p,i)=>{const L=$('poiList');if(p.g!==g){g=p.g;const h=document.createElement('div');h.className='pg';h.textContent=g;L.appendChild(h)}
+{let g='',body=null;META.poi.forEach((p,i)=>{const L=$('poiList');
+  if(p.g!==g){g=p.g;const h=document.createElement('button');h.className='pg';h.innerHTML='<span></span><small></small><i>▸</i>';h.children[0].textContent=g;
+    h.children[1].textContent=META.poi.filter(q=>q.g===g).length+' 處';const box=document.createElement('div');box.className='pgBody';body=box;L.appendChild(h);L.appendChild(box);
+    h.onclick=()=>{const show=!h.classList.contains('open');$$('#poiList .pg').forEach(x=>{x.classList.remove('open');x.lastChild.textContent='▸';x.nextSibling.style.display='none'});   // 一次只開一類
+      if(show){h.classList.add('open');h.lastChild.textContent='▾';box.style.display='block';h.scrollIntoView({block:'nearest'})}}}
   const r=document.createElement('div');r.className='pr';const t=document.createElement('div');t.textContent=p.name;const sm=document.createElement('small');sm.textContent=p.sub;t.appendChild(sm);r.appendChild(t);
-  [['看','look'],['走','walk'],['切','sec']].forEach(([s,h])=>{if(h!=='look'&&p.st==null)return;const b=document.createElement('button');b.textContent=s;b.dataset.poi=i;b.dataset.how=h;b.onclick=()=>goPoi(i,h);r.appendChild(b)});L.appendChild(r)})}
+  [['看','look'],['走','walk'],['切','sec']].forEach(([s,h])=>{if(h!=='look'&&p.st==null)return;const b=document.createElement('button');b.textContent=s;b.dataset.poi=i;b.dataset.how=h;b.onclick=()=>goPoi(i,h);r.appendChild(b)});body.appendChild(r)})}
 $('kTopo').onchange=topoAlpha;
 $('bHome').onclick=()=>{$('home').style.display='flex'};
 $$('#home [data-go]').forEach(b=>b.onclick=()=>{if(meshes.filter(Boolean).length<META.cats.length)return;$('home').style.display='none';const g=b.dataset.go;
@@ -1701,6 +1793,7 @@ $('dis').textContent='模型為設計模型'+(META.cats[4].items.length?'(紅色
 const TAG=[];
 function tags(){if(!TAG.length){[['W',0,'西行線・西口'],['E',0,'東行線・西口'],['W',1,'西行線・東口'],['E',1,'東行線・東口']].forEach(([l,end,txt])=>{const p=P(l),r=p[end?p.length-1:0];const el=document.createElement('div');el.className='tag';el.textContent=txt;$('tags').appendChild(el);TAG.push({el,pos:V(r[1],r[2],r[4]+6)})})}dirty=true}
 function placeTags(){
+  placeHandles();
   const m=mode==='walk'?null:spin||(pivot&&pivot.p),mk=$('pivMark');          // 旋轉中心的綠點
   if(m&&onScreen(m)){const v=m.clone().project(cam);mk.style.display='block';mk.style.left=(v.x+1)/2*innerWidth+'px';mk.style.top=(1-v.y)/2*innerHeight+'px'}else mk.style.display='none';
   for(const t of TAG){const v=t.pos.clone().project(cam),show=mode==='all'&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1&&cam.position.distanceTo(t.pos)>60;t.el.style.display=show?'block':'none';if(show){t.el.style.left=(v.x+1)/2*innerWidth+'px';t.el.style.top=(1-v.y)/2*innerHeight+'px'}}}
@@ -1726,13 +1819,13 @@ function printDefaults(){
 function printToggle(){const o=$('prProj').value==='ortho';$('prScale').disabled=!o}
 function cutLines(){
   const a=at(line,st),c=V(a.x,a.y,(a.lo+a.hi)/2),t=tangent(line,st),side=new THREE.Vector3().crossVectors(t,new THREE.Vector3(0,1,0)).normalize();
-  const pl=new THREE.Plane().setFromNormalAndCoplanarPoint(t,c),out=[],A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),tmp=new THREE.Vector3();
+  const upv=new THREE.Vector3().crossVectors(side,t).normalize(),pl=new THREE.Plane().setFromNormalAndCoplanarPoint(t,c),out=[],A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),tmp=new THREE.Vector3();
   data.forEach((d,ci)=>{if(!meshes[ci].visible)return;const p=d.pos,I=d.idx;
-    d.els.forEach(e=>{if(e.hide||!pl.intersectsBox(e.box)||e.box.distanceToPoint(c)>Math.max(secW.L,secW.R)+25)return;
+    d.els.forEach(e=>{if(e.hide||!pl.intersectsBox(e.box)||e.box.distanceToPoint(c)>Math.max(secW.L,secW.R,secW.mode?25:0)+45)return;
       for(let k=e.t0*3,end=(e.t0+e.nt)*3;k<end;k+=3){A.fromArray(p,I[k]*3);B.fromArray(p,I[k+1]*3);C.fromArray(p,I[k+2]*3);
         const v=[A,B,C],s=v.map(q=>pl.distanceToPoint(q)),hit=[];
         for(let i=0;i<3;i++){const j=(i+1)%3;if((s[i]<0)!==(s[j]<0))hit.push(v[i].clone().lerp(v[j],s[i]/(s[i]-s[j])))}
-        if(hit.length===2&&hit.every(h=>{const u=tmp.copy(h).sub(c).dot(side);return u>=-secW.L&&u<=secW.R}))out.push([hit[0],hit[1],ci])}})});
+        if(hit.length===2&&hit.every(h=>{tmp.copy(h).sub(c);const u=tmp.dot(side),w=tmp.dot(upv);return u>=-secW.L&&u<=secW.R&&w>=-secW.D&&w<=secW.U}))out.push([hit[0],hit[1],ci])}})});
   return {segs:out,center:secW.mode==='one'?c:c.clone().addScaledVector(side,(secW.R-secW.L)/2),dir:t};     // 加寬時圖面中心跟著剖切範圍
 }
 function wrapText(g,text,x,y,w,h,center){let s=h;do{g.font=s+'px '+(META.frame?'"DFKai-SB","BiauKai",':'')+'"Microsoft JhengHei","PingFang TC",sans-serif';if(g.measureText(text).width<=w)break;s*=0.94}while(s>h*0.45);
@@ -1749,7 +1842,7 @@ async function composeSheet(){
     if(!scale){const need=2*cam.position.distanceTo(target)*Math.tan(cam.fov*Math.PI/360)*1000/ah;scale=SCALES.find(s=>s>=need)||SCALES[SCALES.length-1]}
     viewW=aw*scale/1000;viewH=ah*scale/1000;
     pcam=new THREE.OrthographicCamera(-viewW/2,viewW/2,viewH/2,-viewH/2,0.1,20000);
-    pcam.position.copy(target).addScaledVector(dir,cut?-60:-5000);pcam.up.set(0,1,0);if(Math.abs(dir.y)>0.999)pcam.up.set(0,0,-1);pcam.lookAt(target);
+    pcam.position.copy(target).addScaledVector(dir,cut?-Math.max(60,secW.B+20):-5000);pcam.up.set(0,1,0);if(Math.abs(dir.y)>0.999)pcam.up.set(0,0,-1);pcam.lookAt(target);   // 剖面框往西拉很深時,相機要退到框外
   }else{pcam=cam.clone();pcam.aspect=W/H;pcam.fov=cam.aspect>pcam.aspect?Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect/pcam.aspect)*360/Math.PI:cam.fov;pcam.updateProjectionMatrix()}
   pcam.updateMatrixWorld();
   const page=document.createElement('canvas');page.width=Math.round(PW*px);page.height=Math.round(PH*px);const g=page.getContext('2d');
@@ -1948,7 +2041,7 @@ function idPass(pcam,ar,onlyCaps){
   runs.push(last,n);const info={};
   for(const id of seen){let c=first.length-1;while(c>0&&first[c]>id)c--;const it=META.cats[c].items[id-first[c]];if(!it)continue;
     info[id]={cat:META.cats[c].name,fam:it[0],typ:it[1],s0:it[2],s1:it[3],vol:it[4],mat:it[12],eid:it[8],src:it[7]}}
-  return {w,h,area:ar.slice(),runs:Uint32Array.from(runs),info,persp:!!pcam.isPerspectiveCamera,flat:mode==='sec',proj:pcam.projectionMatrix.elements.slice(),world:pcam.matrixWorld.elements.slice()}}
+  return {w,h,area:ar.slice(),runs:Uint32Array.from(runs),info,persp:!!pcam.isPerspectiveCamera,flat:mode==='sec',back:Math.max(60,secW.B+20),proj:pcam.projectionMatrix.elements.slice(),world:pcam.matrixWorld.elements.slice()}}
 const idMaps=new WeakMap();
 function idMap(p){let m=idMaps.get(p);if(!m){m=new Uint32Array(p.w*p.h);let o=0;for(let i=0;i<p.runs.length;i+=2){m.fill(p.runs[i],o,o+p.runs[i+1]);o+=p.runs[i+1]}idMaps.set(p,m)}return m}
 function elementAt(p,x,y,tol){                 // 紙上(mm)的點是哪個元件;附近 tol mm 內找最近的
@@ -1958,7 +2051,7 @@ function elementAt(p,x,y,tol){                 // 紙上(mm)的點是哪個元�
 function elevation(p,x,y,it){                  // 點到位置的高程:剖面看切面高度,其他視角打到元件表面
   const nx=(x-p.area[0])/(p.area[2]-p.area[0])*2-1,ny=1-(y-p.area[1])/(p.area[3]-p.area[1])*2,W=new THREE.Matrix4().fromArray(p.world),inv=new THREE.Matrix4().fromArray(p.proj).invert();
   const un=z=>new THREE.Vector3(nx,ny,z).applyMatrix4(inv).applyMatrix4(W),a=un(-1),b=un(0.5),o=p.persp?new THREE.Vector3().setFromMatrixPosition(W):a,dir=b.sub(o).normalize();
-  if(p.flat&&!p.persp&&Math.abs(dir.y)<0.2)return o.y+dir.y*60;
+  if(p.flat&&!p.persp&&Math.abs(dir.y)<0.2)return o.y+dir.y*(p.back||60);
   const c=META.cats.findIndex(q=>q.name===it.cat),k=c<0?-1:META.cats[c].items.findIndex(q=>q[8]===it.eid&&q[7]===it.src);if(k<0)return null;
   const d=data[c],e=d.els[k],P=d.pos,I=d.idx,r=new THREE.Ray(o,dir),A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),h=new THREE.Vector3();let best=null,bd=1e18;
   for(let t=e.t0*3,end=(e.t0+e.nt)*3;t<end;t+=3){A.fromArray(P,I[t]*3);B.fromArray(P,I[t+1]*3);C.fromArray(P,I[t+2]*3);if(r.intersectTriangle(A,B,C,false,h)){const q=h.distanceToSquared(o);if(q<bd){bd=q;best=h.y}}}
@@ -2053,7 +2146,7 @@ $('edAdd').onclick=async()=>{if(!ED)return;const s=Object.assign({},ED.s,{annos:
   if(back)showAlbum();else if(ok)toast('已加入圖冊(第 '+ALBUM.length+' 張)。可以換視角做下一張')};
 $('prGo').onclick=previewSheet;$('prProj').onchange=printToggle;
 
-window.APP={colorOf,meshes,setMode,setLine,go:v=>{st=v;place()},poi:goPoi,pick,step:walkStep,pdf:()=>lastPDF,cam,pivot:()=>pivot&&pivot.p,caps:()=>{caps();return Object.assign({L:secW.L,R:secW.R},capStat)},topoDistance,jump,hide:hideSel,keys,body,trace,look:(y,p)=>{yaw=y;pitch=p||0;look()},place:(x,y,z)=>{Object.assign(body,{x,y,z,vy:0,on:false});eyeY=y+EYE;look()},
+window.APP={colorOf,meshes,setMode,setLine,go:v=>{st=v;place()},poi:goPoi,pick,step:walkStep,pdf:()=>lastPDF,cam,pivot:()=>pivot&&pivot.p,caps:()=>{caps();return Object.assign({L:secW.L,R:secW.R},capStat)},secW,pegAt:(x,y)=>pegTarget(x,y),topoDistance,jump,hide:hideSel,keys,body,trace,look:(y,p)=>{yaw=y;pitch=p||0;look()},place:(x,y,z)=>{Object.assign(body,{x,y,z,vy:0,on:false});eyeY=y+EYE;look()},
   info:()=>({mode,line,st:+st.toFixed(2),x:+body.x.toFixed(2),y:+body.y.toFixed(2),z:+body.z.toFixed(2),on:body.on,yaw:+yaw.toFixed(3),hidden:hidden.length,where:$('where').textContent,calls:R.info.render.calls,tris:R.info.render.triangles})};
 overview();requestAnimationFrame(frame);
 load().then(()=>{if(meshes.length){tags();overview()}}).catch(e=>{$('load').textContent='載入失敗:'+e.message;console.error(e)});
