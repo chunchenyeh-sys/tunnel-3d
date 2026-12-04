@@ -105,14 +105,14 @@ button.pg.open{background:#eaf1fc;border-color:#1d66d6}.pgBody{display:none;padd
 <div class="rule"></div>
 <h1>公老坪隧道 現場模型</h1>
 <div class="sub">第一標 公老坪隧道段・開挖階段</div>
-<button data-go="all" class="main">設計模型<small>整體、走路、剖面、重點位置</small></button>
+<button data-go="all" class="main">設計模型<small>整體、剖面、剖面框、重點位置</small></button>
 <button data-go="help" class="help">操作說明</button>
 <div id="load">模型載入中…</div>
 </div></div>
 
 <div id="top"><button id="bHome">首頁</button><div id="where">整體</div></div>
 <div id="bar">
-<button data-m="all">整體</button><button data-m="walk">走路</button><button data-m="sec">剖面</button><button id="bMeas">測量</button><button data-p="pPoi">重點</button><button data-p="pLayer">圖層</button><button data-p="pPrint">出圖</button>
+<button data-m="all">整體</button><button data-m="sec">剖面</button><button id="bBox">剖面框</button><button id="bMeas">測量</button><button data-p="pPoi">重點</button><button data-p="pLayer">圖層</button><button data-p="pPrint">出圖</button>
 </div>
 
 <div class="sheet" id="pPrint"><button class="x">關閉</button><h3>出 PDF 圖(目前視角)</h3>
@@ -1376,7 +1376,7 @@ function facePoint(f,k){const e={};for(const q of 'LRBFDU')e[q]=boxExt(f,q);
   const p=f.c.clone().addScaledVector(f.t,(e.F-e.B)/2).addScaledVector(f.side,(e.R-e.L)/2).addScaledVector(f.up,(e.U-e.D)/2);
   const n={L:[f.side,-1],R:[f.side,1],B:[f.t,-1],F:[f.t,1],D:[f.up,-1],U:[f.up,1]}[k],mid={L:(e.R-e.L)/2,R:(e.R-e.L)/2,B:(e.F-e.B)/2,F:(e.F-e.B)/2,D:(e.U-e.D)/2,U:(e.U-e.D)/2}[k];
   p.addScaledVector(n[0],n[1]*e[k]-mid);return {p,n:n[0].clone().multiplyScalar(n[1]),e}}
-function drawBox(){const on=boxOn();secBox.visible=on;if(!on){$$('.sh').forEach(h=>h.style.display='none');return}const f=secFrame(),{e}=facePoint(f,'L'),
+function drawBox(){const on=boxOn();$('bBox').classList.toggle('on',on);secBox.visible=on;if(!on){$$('.sh').forEach(h=>h.style.display='none');return}const f=secFrame(),{e}=facePoint(f,'L'),
   C=i=>f.c.clone().addScaledVector(f.t,i&1?e.F:-e.B).addScaledVector(f.side,i&2?e.R:-e.L).addScaledVector(f.up,i&4?e.U:-e.D),pts=[];
   for(let i=0;i<8;i++)for(const b of [1,2,4])if(!(i&b))pts.push(C(i),C(i|b));secBox.geometry.setFromPoints(pts)}
 function placeHandles(){const on=boxOn(),f=on&&secFrame(),head=on&&axialView();
@@ -1780,6 +1780,7 @@ $('stGo').onclick=()=>{const v=parseSt($('stIn').value);if(v==null){$('stInfo').
   const [a,b]=rng(line);st=Math.max(a,Math.min(b,v));place();if(v<a||v>b)$('stInfo').textContent='超出本線模型範圍,已停在 '+fm(st);else{$('stIn').blur();open_(null)}};
 $('stIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('stGo').click()});
 $$('#bar [data-m]').forEach(b=>b.onclick=()=>{if(mode===b.dataset.m&&mode!=='all'){open_($('pSt').style.display==='block'?null:'pSt')}else setMode(b.dataset.m)});
+$('bBox').onclick=()=>{if(mode!=='sec')setMode('sec');if(!boxOn()){open_('pSt');$('sW').click()}else{$('sW').click();open_(null)}drawBox()};   // 剖面框:一鍵進剖面並打開橘色框,再按一次收起
 $$('#bar [data-p]').forEach(b=>b.onclick=()=>{const show=$(b.dataset.p).style.display!=='block';if(show&&b.dataset.p==='pPrint')printDefaults();open_(show?b.dataset.p:null)});
 $$('.sheet .x').forEach(b=>b.onclick=()=>open_(null));   // 關掉資訊框後,選取和旋轉中心還留著
 {let g='',body=null;META.poi.forEach((p,i)=>{const L=$('poiList');
