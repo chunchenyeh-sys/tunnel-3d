@@ -1988,6 +1988,9 @@ function kmCalc(X,Y){const out=[];
     if(best&&best.d<=KM_MAX)out.push({key:l.key,name:l.name,...best})});
   return out.sort((a,b)=>a.d-b.d)}
 function kmShow(pt,what,hit){const r=kmCalc(pt.x,-pt.z),el=pt.y.toFixed(2);if(hit)kmRefine(r,hit,pt);let h='<b>'+(what||'')+'</b>・高程 '+el+' m';
+  if(hit){const it=META.cats[hit.c].items[hit.k];if(it&&(it[2]!=null||it[3]!=null))      // 元件自帶的起迄里程,給使用者核對
+    {const rv=it[2]!=null&&it[3]!=null&&it[2]>it[3],a=rv?it[3]:it[2],z=rv?it[2]:it[3];      // 里程一律西口→東口增加;起點>終點是填反了,顯示時對調
+    h+='<br><span class="kmo">元件 '+it[8]+':起點 '+(a!=null?fm(a)+'('+a+')':'無')+' ~ 終點 '+(z!=null?fm(z)+'('+z+')':'無')+(rv?'<br><b>⚠ 模型填的是起點 '+it[2]+'、終點 '+it[3]+'(填反),已對調</b>':'')+'</span>'}}
   if(!r.length)h+='<br>不在 A、B、W、E 任何一線附近(超過 '+KM_MAX+' m)';
   else r.forEach((a,i)=>{const side=a.d<0.05?'在中心線上':(a.left?'左':'右')+' '+a.d.toFixed(1)+' m';
     h+=(i?'<br><span class="kmo">':'<br><span class="kmb">')+a.name+'('+a.key+')  '+fm(a.st)+'  '+side+(a.end?'(超出此線端點)':'')+(a.ref?'<br><small>依此元件起迄里程 '+a.ref+' 按位置比例推算(中心線估 '+fm(a.st0)+')</small>':'')+'</span>'});
