@@ -1851,11 +1851,15 @@ async function svBuild(){
   SV.grp=new THREE.Group();SV.grp.add(SV.mesh,SV.pb,SV.pf);SV.grp.visible=false;scene.add(SV.grp);svClipApply();
 }
 function svClipApply(){[SV.mesh,SV.pb,SV.pf].forEach(o=>{if(o){o.material.clippingPlanes=SV.pl;o.material.needsUpdate=true}});dirty=true}
+// 收方分析模型專用的隱藏清單(元件編號,不分圖層):進收方模式時隱藏,離開時還原;設計模型不受影響。要加別的元件,把編號加進來即可
+const SVH=new Set(['3404516']);      // 3404516:抽坍開挖(主模型 抽坍 族群)
+function svHide(on){if(on){SV.hid=[];META.cats.forEach((c,ci)=>{if(!data[ci])return;c.items.forEach((it,k)=>{if(!SVH.has(String(it[8])))return;const e=data[ci].els[k];if(e&&!e.hide){setHidden(ci,k,true);SV.hid.push([ci,k])}})})}
+  else{(SV.hid||[]).forEach(([ci,k])=>{const e=data[ci]&&data[ci].els[k];if(e&&e.hide)setHidden(ci,k,false)});SV.hid=[]}dirty=true}
 async function svSet(v){
   if(!SV.ok)return;
-  if(v){if(SV.on)return;$('where').textContent='收方模型載入中…';await svBuild();SV.on=true;SV.ghost0=$('kGhost').checked;SV.grp.visible=true;
+  if(v){if(SV.on)return;$('where').textContent='收方模型載入中…';await svBuild();SV.on=true;svHide(true);SV.ghost0=$('kGhost').checked;SV.grp.visible=true;
     $('svLay').style.display='block';$('svLeg').style.display='flex';svPoiShow(true);$('svM').onchange=$('svP').onchange=svVis;svVis();svApply()}
-  else if(SV.on){SV.on=false;SV.ring=null;secW.B=secW.F=0.8;$('svRingRow').style.display='none';if(SV.grp)SV.grp.visible=false;$('svLay').style.display='none';$('svLeg').style.display='none';svPoiShow(false);
+  else if(SV.on){SV.on=false;svHide(false);SV.ring=null;secW.B=secW.F=0.8;$('svRingRow').style.display='none';if(SV.grp)SV.grp.visible=false;$('svLay').style.display='none';$('svLeg').style.display='none';svPoiShow(false);
     SV.auto.forEach(c=>showLayer(c,true));SV.auto=[];under(false);$('kGhost').checked=SV.ghost0;ghost();clear_()}
   dirty=true}
 function svScale(){       // 測點大小隨距離:遠看(整體)太密會蓋住超欠挖色,太遠就不畫
