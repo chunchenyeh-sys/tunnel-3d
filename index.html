@@ -1470,7 +1470,7 @@ function caps(){
   const ln=new THREE.LineSegments(geo(lines),new THREE.LineBasicMaterial({color:0x1b2330,clippingPlanes:sidePl}));ln.frustumCulled=false;capGroup.add(ln);
 }
 const SHELL=[0,9,10];
-function ghost(){const gh=$('kGhost').checked&&mode==='all';SHELL.forEach(c=>{const m=meshes[c];if(!m)return;const lin=SV.on&&c===9,on=gh||lin;m.material.transparent=on;m.material.opacity=lin?0.2:on?0.28:1;m.material.depthWrite=!on;m.material.needsUpdate=true});dirty=true}
+function ghost(){const gh=$('kGhost').checked&&mode==='all';SHELL.forEach(c=>{const m=meshes[c];if(!m)return;const lin=SV.on&&(c===9||c===10),on=gh||lin;m.material.transparent=on;m.material.opacity=lin?0.2:on?0.28:1;m.material.depthWrite=!on;m.material.needsUpdate=true});dirty=true}
 let frontAuto=[];        // 看噴凝土前端時暫時關掉襯砌、仰拱、步道(設計模型是全線完成的樣子,會蓋住前端)
 const DUCT=13;let ductAuto=false;   // 管群埋在步道裡,只有剖面看得到;其他模式自動關掉省效能
 function ducts(hide){if(hide&&meshes[DUCT]&&meshes[DUCT].visible){showLayer(DUCT,false);ductAuto=true}else if(!hide&&ductAuto){showLayer(DUCT,true);ductAuto=false}}
@@ -1862,10 +1862,10 @@ function svHide(on){if(on){SV.hid=[];META.cats.forEach((c,ci)=>{if(!data[ci])ret
   else{(SV.hid||[]).forEach(([ci,k])=>{const e=data[ci]&&data[ci].els[k];if(e&&e.hide)setHidden(ci,k,false)});SV.hid=[]}dirty=true}
 async function svSet(v){
   if(!SV.ok)return;
-  if(v){if(SV.on)return;$('where').textContent='收方模型載入中…';await svBuild();SV.on=true;svHide(true);if(meshes[9]&&!meshes[9].visible){showLayer(9,true);SV.lin=true}SV.ghost0=$('kGhost').checked;SV.grp.visible=true;
+  if(v){if(SV.on)return;$('where').textContent='收方模型載入中…';await svBuild();SV.on=true;svHide(true);SV.lin=[9,10].filter(c=>meshes[c]&&!meshes[c].visible);SV.lin.forEach(c=>showLayer(c,true));SV.ghost0=$('kGhost').checked;SV.grp.visible=true;
     $('svLay').style.display='block';$('svLeg').style.display='flex';svPoiShow(true);$('svM').onchange=$('svP').onchange=svVis;svVis();svApply()}
   else if(SV.on){SV.on=false;svHide(false);SV.ring=null;secW.B=secW.F=0.8;$('svRingRow').style.display='none';if(SV.grp)SV.grp.visible=false;$('svLay').style.display='none';$('svLeg').style.display='none';svPoiShow(false);
-    SV.auto.forEach(c=>showLayer(c,true));SV.auto=[];if(SV.lin){showLayer(9,false);SV.lin=false}under(false);$('kGhost').checked=SV.ghost0;ghost();clear_()}
+    SV.auto.forEach(c=>showLayer(c,true));SV.auto=[];(SV.lin||[]).forEach(c=>showLayer(c,false));SV.lin=[];under(false);$('kGhost').checked=SV.ghost0;ghost();clear_()}
   dirty=true}
 function svScale(){       // 測點大小隨距離:遠看(整體)太密會蓋住超欠挖色,太遠就不畫
   if(!SV.pf)return;const d=mode==='all'?cam.position.distanceTo(ctl.target):0,on=$('svP').checked&&d<700,s=d>350?3:d>150?5:7;
@@ -1903,7 +1903,7 @@ if(SV.ok){$('svRing').onchange=e=>svGo(e.target.value);$('svRP').onclick=()=>svS
 function svVis(){SV.mesh.visible=$('svM').checked;SV.pb.visible=SV.pf.visible=$('svP').checked;dirty=true}
 function svApply(){       // 收方模式:關掉會蓋住收方面的襯砌、仰拱、步道、路面、管群與地形,噴凝土改半透明
   if(!SV.on)return;
-  [1,10,11,12,13].forEach(c=>{if(meshes[c]&&meshes[c].visible){showLayer(c,false);if(!SV.auto.includes(c))SV.auto.push(c)}});
+  [1,11,12,13].forEach(c=>{if(meshes[c]&&meshes[c].visible){showLayer(c,false);if(!SV.auto.includes(c))SV.auto.push(c)}});
   under(true);$('kGhost').checked=true;ghost();
   if(mode==='all')$('where').textContent='收方分析・整體';
   $('svRingRow').style.display=mode==='sec'?'flex':'none';svFill();if(mode==='sec'&&!svRingOn())svNear();dirty=true}
